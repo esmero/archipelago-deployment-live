@@ -88,6 +88,9 @@ server {
 
     # Cantaloupe proxypass
     location /cantaloupe/ {
+       # Uncomment the follow two lines to apply the a per IP request limit for no AJAX requests defined at the beginning of this config file.
+       # limit_req zone=limit_non_ajax_ip burst=20 nodelay;
+       # limit_req_status 429;
        include /etc/nginx/conf.d/ipdeny.include;
        proxy_http_version 1.1;
        proxy_set_header   "Connection" "";
